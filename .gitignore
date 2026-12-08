@@ -1,0 +1,8 @@
+# Reference design skill catalog (local reference only)
+awesome-design-skills-main/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

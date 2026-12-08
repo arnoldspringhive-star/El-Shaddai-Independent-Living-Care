@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="360" height="72" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">El Shaddai Independent Living Care</title>
+  <desc id="logoDesc">Modern navy blue and silver architectural home emblem with protective arc and heart hearth mark</desc>
+  <defs>
+    <linearGradient id="navyRoyalGrad" x1="8" y1="8" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17365D"/>
+      <stop offset="100%" stop-color="#285A91"/>
+    </linearGradient>
+    <linearGradient id="silverSheen" x1="12" y1="42" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8EAED"/>
+      <stop offset="50%" stop-color="#C0C0C0"/>
+      <stop offset="100%" stop-color="#9BA4B0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem Mark -->
+  <g transform="translate(4, 4)">
+    <!-- Soft silver circular aura badge -->
+    <circle cx="32" cy="32" r="30" fill="#F6F8FB" stroke="#C0C0C0" stroke-width="1.5"/>
+
+    <!-- Protective Horizon / Supportive Embrace Arc -->
+    <path d="M12 43.5C17.2 51.4 24.4 55.5 32 55.5C39.6 55.5 46.8 51.4 52 43.5"
+          fill="none" stroke="url(#silverSheen)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M16.5 47.2C21.1 51.2 26.4 53 32 53C37.6 53 42.9 51.2 47.5 47.2"
+          fill="none" stroke="#285A91" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Modern Architectural Home Roofline & Walls -->
+    <path d="M13 31.5L32 14.5L51 31.5"
+          fill="none" stroke="url(#navyRoyalGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19.5 27.5V41.5C19.5 42.9 20.6 44 22 44H42C43.4 44 44.5 42.9 44.5 41.5V27.5"
+          fill="none" stroke="#17365D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Refined Geometric Heart Hearth inside the Sanctuary -->
+    <path d="M32 39.2C32 39.2 25.5 35.1 25.5 30.8C25.5 28.7 27.1 27.2 29.1 27.2C30.4 27.2 31.4 27.9 32 28.9C32.6 27.9 33.6 27.2 34.9 27.2C36.9 27.2 38.5 28.7 38.5 30.8C38.5 35.1 32 39.2 32 39.2Z"
+          fill="#285A91"/>
+    <!-- Silver highlight dot above hearth -->
+    <circle cx="32" cy="22.5" r="1.7" fill="#C0C0C0"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(82, 0)">
+    <text x="0" y="33" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" letter-spacing="0.03em" fill="#17365D">EL SHADDAI</text>
+    <line x1="0" y1="41" x2="256" y2="41" stroke="#C0C0C0" stroke-width="1"/>
+    <text x="0" y="55" font-family="'Poppins', -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.21em" fill="#285A91">INDEPENDENT LIVING CARE</text>
+  </g>
+</svg>
