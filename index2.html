@@ -76,7 +76,8 @@
         </svg>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary Navigation">
+      <nav class="desktop-nav" id="desktop-nav" aria-label="Primary Navigation">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
         <a href="#home" class="nav-link is-active">Home</a>
         <a href="#about" class="nav-link">About Us</a>
         <a href="#services" class="nav-link">Services &amp; Spaces</a>
@@ -263,49 +264,107 @@
     </section>
 
     <!-- ======================================================================
-         4. About Us & Clear Independent Living Scope
+         4. About Us & Architectural Independent Living Scope
          ====================================================================== -->
-    <section class="section" id="about" aria-labelledby="about-v2-heading">
-      <div class="container about-v2-grid">
-        <div class="about-story" data-reveal>
-          <span class="eyebrow">About Us</span>
-          <h2 class="section-heading" id="about-v2-heading">Designed Around Comfort, Respect, and Genuine Independence</h2>
-          <p>
-            El Shaddai Independent Living Care provides a welcoming residential home in Kissimmee, Florida tailored for men and women who manage daily life independently with minimal assistance. We make independent living easy and simple—removing complicated contracts, unexpected utility bills, and the isolation of living alone.
-          </p>
-          <p>
-            Inside our peaceful home, residents enjoy clean, move-in-ready bedrooms alongside cozy living rooms, fully equipped kitchens, and dining spaces where friendships naturally grow while personal privacy and autonomy remain respected.
-          </p>
-
-          <div class="about-values">
-            <div class="value-mini">
-              <p class="value-mini-title">Home-Like Surroundings</p>
-              <p class="value-mini-text">Spotless rooms and welcoming shared interiors rather than an institutional facility.</p>
-            </div>
-            <div class="value-mini">
-              <p class="value-mini-title">Community Connection</p>
-              <p class="value-mini-text">Friendly conversation over morning coffee, shared dining, and quiet lounge time.</p>
-            </div>
-            <div class="value-mini">
-              <p class="value-mini-title">Respect &amp; Dignity</p>
-              <p class="value-mini-text">Supportive household culture honoring every resident’s independence and voice.</p>
-            </div>
-            <div class="value-mini">
-              <p class="value-mini-title">Peaceful Setting</p>
-              <p class="value-mini-text">Secure entry, supportive management, and a calm residential neighborhood.</p>
-            </div>
+    <section class="section about-section" id="about" aria-labelledby="about-v2-heading">
+      <div class="container">
+        <!-- Editorial Split Introduction -->
+        <div class="about-masthead" data-reveal>
+          <div class="about-story">
+            <span class="eyebrow">About Us</span>
+            <h2 class="section-heading" id="about-v2-heading">Designed Around Comfort, Respect, and Genuine Independence</h2>
+            <p>
+              El Shaddai Independent Living Care provides a welcoming residential home in Kissimmee, Florida tailored for men and women who manage daily life independently with minimal assistance. We make independent living easy and simple—removing complicated contracts, unexpected utility bills, and the isolation of living alone.
+            </p>
+            <p>
+              Inside our peaceful home, residents enjoy clean, move-in-ready bedrooms alongside cozy living rooms, fully equipped kitchens, and dining spaces where friendships naturally grow while personal privacy and autonomy remain respected.
+            </p>
           </div>
+
+          <aside class="about-showcase-frame" aria-label="Home-like interior snapshot">
+            <div class="about-photo-box">
+              <img
+                src="assets/images/living-lounge.jpg"
+                alt="Sunlit residential living room with comfortable silver armchairs, navy cushions, and a calm home-like interior"
+                width="1024"
+                height="768"
+                loading="lazy"
+              >
+            </div>
+            <div class="about-keystones" aria-label="Key residency highlights">
+              <div class="about-keystone">
+                <span class="about-keystone-label">Environment</span>
+                <strong class="about-keystone-val">Residential Home</strong>
+              </div>
+              <div class="about-keystone">
+                <span class="about-keystone-label">Utilities</span>
+                <strong class="about-keystone-val">All-Inclusive</strong>
+              </div>
+              <div class="about-keystone">
+                <span class="about-keystone-label">Arrangements</span>
+                <strong class="about-keystone-val">Weekly / Monthly</strong>
+              </div>
+            </div>
+          </aside>
         </div>
 
-        <aside class="scope-card" data-reveal aria-labelledby="scope-card-heading">
-          <div class="scope-card-header">
-            <h3 class="scope-card-title" id="scope-card-heading">Independent Living Explained Clearly</h3>
-            <p class="scope-card-sub">Transparent clarity for residents and families exploring our Kissimmee home.</p>
-          </div>
+        <!-- Four Pillars Architectural Grid -->
+        <div class="about-pillars-grid" data-reveal>
+          <article class="about-pillar-card">
+            <div class="about-pillar-top">
+              <span class="about-pillar-num">01</span>
+              <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+              </span>
+            </div>
+            <h3 class="about-pillar-title">Home-Like Surroundings</h3>
+            <p class="about-pillar-text">Spotless rooms and welcoming shared interiors rather than an institutional facility.</p>
+          </article>
 
-          <div class="scope-block">
-            <span class="scope-block-label scope-block-label--included">What El Shaddai Offers</span>
-            <ul class="scope-list scope-list--included">
+          <article class="about-pillar-card">
+            <div class="about-pillar-top">
+              <span class="about-pillar-num">02</span>
+              <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <h3 class="about-pillar-title">Community Connection</h3>
+            <p class="about-pillar-text">Friendly conversation over morning coffee, shared dining, and quiet lounge time.</p>
+          </article>
+
+          <article class="about-pillar-card">
+            <div class="about-pillar-top">
+              <span class="about-pillar-num">03</span>
+              <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+            </div>
+            <h3 class="about-pillar-title">Respect &amp; Dignity</h3>
+            <p class="about-pillar-text">Supportive household culture honoring every resident’s independence and voice.</p>
+          </article>
+
+          <article class="about-pillar-card">
+            <div class="about-pillar-top">
+              <span class="about-pillar-num">04</span>
+              <span class="about-pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <h3 class="about-pillar-title">Peaceful Setting</h3>
+            <p class="about-pillar-text">Secure entry, supportive management, and a calm residential neighborhood.</p>
+          </article>
+        </div>
+
+        <!-- Two-Tone Independent Living Clarity Matrix -->
+        <div class="scope-matrix" data-reveal>
+          <div class="scope-panel scope-panel--included" aria-labelledby="scope-included-heading">
+            <div class="scope-panel-header">
+              <span class="scope-tag scope-tag--included">What El Shaddai Offers</span>
+              <h3 class="scope-panel-title" id="scope-included-heading">Independent Living Explained Clearly</h3>
+              <p class="scope-panel-sub">Transparent clarity for residents and families exploring our Kissimmee home.</p>
+            </div>
+
+            <ul class="scope-offerings-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>Clean, fully furnished private and semi-private rooms</span>
@@ -329,119 +388,172 @@
             </ul>
           </div>
 
-          <div class="scope-block">
-            <span class="scope-block-label scope-block-label--clarify">Non-Medical Distinction</span>
-            <ul class="scope-list scope-list--clarify">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>El Shaddai Independent Living Care is strictly an independent residential home for self-sustaining adults—not a nursing home, assisted living facility, or memory care center, and does not provide medical care or nursing services.</span>
-              </li>
-            </ul>
-          </div>
-        </aside>
+          <aside class="scope-panel scope-panel--clarity" aria-labelledby="scope-clarity-heading">
+            <span class="scope-tag scope-tag--clarity">Non-Medical Distinction</span>
+            <h3 class="scope-clarity-title" id="scope-clarity-heading">Strictly Independent Residential Care</h3>
+            <p class="scope-clarity-lead">
+              El Shaddai Independent Living Care is strictly an independent residential home for self-sustaining adults—not a nursing home, assisted living facility, or memory care center.
+            </p>
+
+            <div class="scope-clarity-points">
+              <div class="scope-clarity-item">
+                <span class="scope-clarity-label">Designed For</span>
+                <p class="scope-clarity-text">Men and women who can sustain themselves daily with minimal assistance and value peaceful, dignified community living.</p>
+              </div>
+              <div class="scope-clarity-item">
+                <span class="scope-clarity-label">Not Provided</span>
+                <p class="scope-clarity-text">Does not provide medical treatment, skilled nursing care, assisted living clinical support, or memory care supervision.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         5. Signature Services & Living Spaces (Interactive Spotlight + 6-Card Bento)
+         5. Services & Living Accommodations (Architectural Console + Suite)
          ====================================================================== -->
-    <section class="section section--silver-tint" id="services" aria-labelledby="services-v2-heading">
+    <section class="section section--silver-tint services-section" id="services" aria-labelledby="services-v2-heading">
       <div class="container">
-        <div class="section-header section-header--center" data-reveal>
-          <span class="eyebrow">Services &amp; Living Accommodations</span>
-          <h2 class="section-heading" id="services-v2-heading">Everything Needed for Easy, Comfortable Independent Living</h2>
-          <p class="section-lead">
-            Explore our thoughtfully prepared suites, shared residential spaces, inclusive utilities, and supportive local resource connections designed to make daily life effortless.
-          </p>
-        </div>
-
-        <!-- Interactive Space Switcher -->
-        <div class="space-tabs" role="tablist" aria-label="Living Spaces Showcase">
-          <button type="button" class="space-tab is-active" role="tab" aria-selected="true" data-space="rooms">Private &amp; Semi-Private Rooms</button>
-          <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="kitchen">Kitchens &amp; Dining</button>
-          <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="lounge">Cozy Living Lounges</button>
-          <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="safety">Peace &amp; Secure Entry</button>
-          <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="location">Convenient Location</button>
-        </div>
-
-        <div class="space-spotlight" role="tabpanel" data-reveal>
-          <div class="space-spotlight-media">
-            <img
-              id="spotlight-img"
-              src="assets/images/room-private.jpg"
-              alt="Clean, sunlit, fully furnished bedroom with white linens, navy throw, and silver accent pillows"
-              width="1024"
-              height="768"
-            >
+        <div class="services-header-row" data-reveal>
+          <div>
+            <span class="eyebrow">Services &amp; Living Accommodations</span>
+            <h2 class="section-heading" id="services-v2-heading">Everything Needed for Easy, Comfortable Independent Living</h2>
           </div>
-          <div class="space-spotlight-body">
-            <span class="space-spotlight-tag" id="spotlight-tag">Private &amp; Semi-Private Suites</span>
-            <h3 class="space-spotlight-title" id="spotlight-title">Clean, Move-In-Ready Personal Spaces</h3>
-            <p class="space-spotlight-desc" id="spotlight-desc">
-              Choose between private and semi-private rooms thoughtfully prepared with clean furnishings so you can settle in smoothly from day one without heavy moving stress.
+          <div class="services-header-aside">
+            <p class="section-lead">
+              Explore our thoughtfully prepared suites, shared residential spaces, inclusive utilities, and supportive local resource connections designed to make daily life effortless.
             </p>
-            <ul class="space-spotlight-points" id="spotlight-points">
-              <li>Private and semi-private room arrangements available</li>
-              <li>Clean, fully furnished, move-in-ready living quarters</li>
-              <li>All-inclusive high-speed Wi-Fi, electricity, water, and gas</li>
-            </ul>
-            <div>
-              <a href="#contact-form" class="btn btn--primary btn--sm">
-                <span>Inquire About Availability</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
+          </div>
+        </div>
+
+        <!-- Architectural Living Spaces Console -->
+        <div class="residence-console" data-reveal>
+          <div class="space-rail" role="tablist" aria-label="Living Spaces Showcase" aria-orientation="vertical">
+            <button type="button" class="space-tab is-active" role="tab" aria-selected="true" data-space="rooms">
+              <span class="space-tab-num" aria-hidden="true">01</span>
+              <span class="space-tab-copy">
+                <span class="space-tab-name">Private &amp; Semi-Private Rooms</span>
+                <span class="space-tab-hint">Move-in-ready furnished suites</span>
+              </span>
+              <svg class="space-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="kitchen">
+              <span class="space-tab-num" aria-hidden="true">02</span>
+              <span class="space-tab-copy">
+                <span class="space-tab-name">Kitchens &amp; Dining</span>
+                <span class="space-tab-hint">Equipped kitchens &amp; dining room</span>
+              </span>
+              <svg class="space-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="lounge">
+              <span class="space-tab-num" aria-hidden="true">03</span>
+              <span class="space-tab-copy">
+                <span class="space-tab-name">Cozy Living Lounges</span>
+                <span class="space-tab-hint">Sunlit rooms for rest &amp; fellowship</span>
+              </span>
+              <svg class="space-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="safety">
+              <span class="space-tab-num" aria-hidden="true">04</span>
+              <span class="space-tab-copy">
+                <span class="space-tab-name">Peace &amp; Secure Entry</span>
+                <span class="space-tab-hint">Calm neighborhood &amp; supportive care</span>
+              </span>
+              <svg class="space-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="space-tab" role="tab" aria-selected="false" data-space="location">
+              <span class="space-tab-num" aria-hidden="true">05</span>
+              <span class="space-tab-copy">
+                <span class="space-tab-name">Convenient Location</span>
+                <span class="space-tab-hint">Near transit, groceries &amp; clinics</span>
+              </span>
+              <svg class="space-tab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="space-stage-card" role="tabpanel">
+            <div class="space-spotlight-media">
+              <img
+                id="spotlight-img"
+                src="assets/images/room-private.jpg"
+                alt="Clean, sunlit, fully furnished bedroom with white linens, navy throw, and silver accent pillows"
+                width="1024"
+                height="768"
+              >
+            </div>
+            <div class="space-spotlight-drawer">
+              <div class="space-spotlight-main">
+                <span class="space-spotlight-tag" id="spotlight-tag">Private &amp; Semi-Private Suites</span>
+                <h3 class="space-spotlight-title" id="spotlight-title">Clean, Move-In-Ready Personal Spaces</h3>
+                <p class="space-spotlight-desc" id="spotlight-desc">
+                  Choose between private and semi-private rooms thoughtfully prepared with clean furnishings so you can settle in smoothly from day one without heavy moving stress.
+                </p>
+                <div class="space-spotlight-cta">
+                  <a href="#contact-form" class="btn btn--primary btn--sm">
+                    <span>Inquire About Availability</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="space-spotlight-aside">
+                <span class="space-aside-label">Included Highlights</span>
+                <ul class="space-spotlight-points" id="spotlight-points">
+                  <li>Private and semi-private room arrangements available</li>
+                  <li>Clean, fully furnished, move-in-ready living quarters</li>
+                  <li>All-inclusive high-speed Wi-Fi, electricity, water, and gas</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 6-Card Services Bento Grid -->
-        <div class="services-bento">
-          <article class="service-tile" data-reveal>
-            <div class="service-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+        <!-- Asymmetric Architectural Core Services Suite -->
+        <div class="services-suite" aria-label="Included Services Overview">
+          <!-- Row 1: 7 + 5 Asymmetric Signature Pairing -->
+          <article class="service-card service-card--anchor" data-reveal>
+            <div class="service-card-top">
+              <span class="service-index">01 · Accommodations</span>
+              <span class="service-icon service-icon--light" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+              </span>
             </div>
-            <h3 class="service-tile-title">Furnished Private &amp; Semi-Private Rooms</h3>
-            <p class="service-tile-desc">Clean, fully furnished, move-in-ready accommodations offering comfortable rest, privacy, and simple settling in.</p>
+            <div>
+              <h3 class="service-card-title">Furnished Private &amp; Semi-Private Rooms</h3>
+              <p class="service-card-desc">
+                Clean, fully furnished, move-in-ready bedrooms offering quiet daily rest, personal privacy, and simple settling in without heavy moving logistics.
+              </p>
+            </div>
+            <div class="service-spec-row">
+              <span>Private Suites</span>
+              <span>Semi-Private Option</span>
+              <span>Move-In Ready</span>
+            </div>
           </article>
 
-          <article class="service-tile" data-reveal>
-            <div class="service-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <article class="service-card service-card--utilities" data-reveal>
+            <div class="service-card-top">
+              <span class="service-index service-index--royal">02 · Utilities Included</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </span>
             </div>
-            <h3 class="service-tile-title">All-Inclusive Utilities Service</h3>
-            <p class="service-tile-desc">High-speed Wi-Fi, electricity, water, and gas bundled cleanly together with zero separate utility accounts to manage.</p>
-          </article>
-
-          <article class="service-tile" data-reveal>
-            <div class="service-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <div>
+              <h3 class="service-card-title">All-Inclusive Utilities Service</h3>
+              <p class="service-card-desc">
+                Essential home utilities bundled cleanly under one predictable rate with zero separate accounts or surprise bills.
+              </p>
             </div>
-            <h3 class="service-tile-title">Equipped Shared Kitchens &amp; Dining</h3>
-            <p class="service-tile-desc">Spotless shared kitchens, cozy living rooms, and welcoming dining areas that support daily home cooking and fellowship.</p>
-          </article>
-
-          <article class="service-tile" data-reveal>
-            <div class="service-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <div class="utility-pills">
+              <span>High-Speed Wi-Fi</span>
+              <span>Electricity</span>
+              <span>Water</span>
+              <span>Gas</span>
             </div>
-            <h3 class="service-tile-title">Local Resource Connections</h3>
-            <p class="service-tile-desc">Thoughtful assistance helping residents connect with Kissimmee neighborhood services, transit routes, and community programs.</p>
-          </article>
-
-          <article class="service-tile" data-reveal>
-            <div class="service-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <h3 class="service-tile-title">Flexible Weekly or Monthly Living</h3>
-            <p class="service-tile-desc">Affordable weekly or monthly rate structures without complicated long-term leases or rigid multi-year commitments.</p>
-          </article>
-
-          <article class="service-tile" data-reveal>
-            <div class="service-tile-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
-            <h3 class="service-tile-title">Secure Entry &amp; Caring Management</h3>
-            <p class="service-tile-desc">Peaceful residential security featuring secure entry, supportive management, and easy proximity to groceries and medical offices.</p>
           </article>
         </div>
       </div>

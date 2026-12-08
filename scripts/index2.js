@@ -10,9 +10,11 @@
   const EMAIL_TARGET = 'Elshaddaiilcare@gmail.com';
 
   /* --------------------------------------------------------------------------
-     1. Sticky Header & Scroll-Spy Active Link
+     1. Sticky Header, Sliding Indicator & Scroll-Spy Active Link
      -------------------------------------------------------------------------- */
   const header = document.querySelector('.site-header');
+  const desktopNav = document.getElementById('desktop-nav');
+  const navIndicator = document.getElementById('nav-indicator');
   const navLinks = Array.from(document.querySelectorAll('.desktop-nav .nav-link'));
   const trackedSections = navLinks
     .map((link) => {
@@ -20,6 +22,18 @@
       return id && id.startsWith('#') ? document.querySelector(id) : null;
     })
     .filter(Boolean);
+
+  let hoveredNavLink = null;
+
+  function positionNavIndicator(target) {
+    if (!desktopNav || !navIndicator) return;
+    const link = target || document.querySelector('.desktop-nav .nav-link.is-active') || navLinks[0];
+    if (!link) return;
+
+    navIndicator.style.width = `${link.offsetWidth}px`;
+    navIndicator.style.transform = `translate3d(${link.offsetLeft}px, 0, 0)`;
+    navIndicator.classList.add('is-ready');
+  }
 
   function updateHeaderState() {
     if (!header) return;
@@ -43,6 +57,40 @@
         link.removeAttribute('aria-current');
       }
     });
+
+    if (!hoveredNavLink) {
+      positionNavIndicator();
+    }
+  }
+
+  if (desktopNav && navIndicator) {
+    navLinks.forEach((link) => {
+      link.addEventListener('pointerenter', () => {
+        hoveredNavLink = link;
+        positionNavIndicator(link);
+      });
+      link.addEventListener('focus', () => {
+        hoveredNavLink = link;
+        positionNavIndicator(link);
+      });
+      link.addEventListener('blur', () => {
+        if (hoveredNavLink === link) {
+          hoveredNavLink = null;
+          requestAnimationFrame(() => positionNavIndicator());
+        }
+      });
+    });
+
+    desktopNav.addEventListener('pointerleave', () => {
+      hoveredNavLink = null;
+      positionNavIndicator();
+    });
+
+    window.addEventListener('resize', () => positionNavIndicator(hoveredNavLink));
+    window.addEventListener('load', () => positionNavIndicator(hoveredNavLink));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => positionNavIndicator(hoveredNavLink));
+    }
   }
 
   window.addEventListener('scroll', updateHeaderState, { passive: true });
@@ -159,33 +207,47 @@
   const spotlightDesc = document.getElementById('spotlight-desc');
   const spotlightPoints = document.getElementById('spotlight-points');
 
-  spaceTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const key = tab.dataset.space;
-      const item = SPACE_DATA[key];
-      if (!item) return;
+  function activateSpaceTab(tab) {
+    const key = tab.dataset.space;
+    const item = SPACE_DATA[key];
+    if (!item) return;
 
-      spaceTabs.forEach((btn) => {
-        const active = btn === tab;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
+    spaceTabs.forEach((btn) => {
+      const active = btn === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (spotlightImg) {
+      spotlightImg.classList.add('is-swapping');
+      spotlightImg.src = item.img;
+      spotlightImg.alt = item.alt;
+      requestAnimationFrame(() => spotlightImg.classList.remove('is-swapping'));
+    }
+    if (spotlightTag) spotlightTag.textContent = item.tag;
+    if (spotlightTitle) spotlightTitle.textContent = item.title;
+    if (spotlightDesc) spotlightDesc.textContent = item.desc;
+    if (spotlightPoints) {
+      spotlightPoints.innerHTML = '';
+      item.points.forEach((point) => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        spotlightPoints.appendChild(li);
       });
+    }
+  }
 
-      if (spotlightImg) {
-        spotlightImg.src = item.img;
-        spotlightImg.alt = item.alt;
-      }
-      if (spotlightTag) spotlightTag.textContent = item.tag;
-      if (spotlightTitle) spotlightTitle.textContent = item.title;
-      if (spotlightDesc) spotlightDesc.textContent = item.desc;
-      if (spotlightPoints) {
-        spotlightPoints.innerHTML = '';
-        item.points.forEach((point) => {
-          const li = document.createElement('li');
-          li.textContent = point;
-          spotlightPoints.appendChild(li);
-        });
-      }
+  spaceTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateSpaceTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      const nextIndex = event.key === 'ArrowDown'
+        ? (index + 1) % spaceTabs.length
+        : (index - 1 + spaceTabs.length) % spaceTabs.length;
+      const nextTab = spaceTabs[nextIndex];
+      nextTab.focus();
+      activateSpaceTab(nextTab);
     });
   });
 
@@ -399,34 +461,4 @@
 
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  /* --------------------------------------------------------------------------
-     8. Interactive 3D Hero Architectural Stage Parallax
-     -------------------------------------------------------------------------- */
-  const heroStage = document.getElementById('hero-3d-stage');
-  const heroGallery = document.getElementById('hero-3d-gallery');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (heroStage && heroGallery && finePointer && !prefersReducedMotion) {
-    heroStage.addEventListener('pointerenter', () => {
-      heroGallery.classList.add('is-tilting');
-    });
-
-    heroStage.addEventListener('pointermove', (event) => {
-      const rect = heroStage.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = (event.clientX - rect.left) / rect.width - 0.5;
-      const ny = (event.clientY - rect.top) / rect.height - 0.5;
-      const tiltY = (-6 + nx * 10).toFixed(2);
-      const tiltX = (3 - ny * 8).toFixed(2);
-      heroGallery.style.setProperty('--tilt-y', `${tiltY}deg`);
-      heroGallery.style.setProperty('--tilt-x', `${tiltX}deg`);
-    });
-
-    heroStage.addEventListener('pointerleave', () => {
-      heroGallery.classList.remove('is-tilting');
-      heroGallery.style.removeProperty('--tilt-y');
-      heroGallery.style.removeProperty('--tilt-x');
-    });
-  }
 })();
