@@ -162,6 +162,14 @@ ul {
   margin-bottom: var(--space-8);
 }
 
+.section-header--wide {
+  max-width: 1200px;
+}
+
+.section-header--wide .section-lead {
+  max-width: 100%;
+}
+
 .section-header--center {
   margin-inline: auto;
   text-align: center;
@@ -1598,84 +1606,296 @@ ul {
 }
 
 /* ==========================================================================
-   6. Why Choose Us (Numbered Editorial Grid) & Interactive FAQ
+   6. Why Choose El Shaddai (Promise Bento + Visual FAQ Studio)
    ========================================================================== */
-.why-faq-grid {
+.why-masthead {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(2.25rem, 4.5vw, 4.5rem);
-  align-items: start;
+  gap: var(--space-7);
+  align-items: end;
+  margin-bottom: var(--space-7);
 }
 
-.numbered-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-}
-
-.numbered-card {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  background-color: var(--color-white);
+.why-summary-strip {
+  background-color: #f7f9fc;
   border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-navy);
   border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   box-shadow: var(--shadow-xs);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  overflow: hidden;
 }
 
-.numbered-card:hover {
-  border-color: var(--color-royal);
-  box-shadow: var(--shadow-sm);
-  transform: translateX(4px);
+.why-summary-item {
+  padding: var(--space-4);
+  border-right: 1px solid var(--color-silver-light);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
-.numbered-index {
-  font-family: var(--font-display);
-  font-size: 2rem;
+.why-summary-item:last-child {
+  border-right: 0;
+}
+
+.why-summary-label {
+  font-size: 0.72rem;
   font-weight: 700;
-  line-height: 1;
-  color: var(--color-silver);
-  min-width: 44px;
-  transition: color var(--transition-fast);
-}
-
-.numbered-card:hover .numbered-index {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-royal);
 }
 
-.numbered-title {
-  font-size: 1.125rem;
+.why-summary-val {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--color-navy);
-  margin-bottom: 4px;
+  line-height: 1.25;
 }
 
-.numbered-desc {
+/* Two-Tier 5-Advantage Bento */
+.advantages-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+.advantage-card {
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-fast);
+}
+
+.advantage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.advantage-card--half {
+  grid-column: span 6;
+  justify-content: space-between;
+}
+
+.advantage-card--light {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-royal);
+}
+
+.advantage-card--navy {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 55%),
+    var(--gradient-navy);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: var(--shadow-lg);
+}
+
+.advantage-card--third {
+  grid-column: span 4;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.advantage-card--tint {
+  background-color: #f3f7fc;
+  border-color: rgba(40, 90, 145, 0.2);
+}
+
+.advantage-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.advantage-num {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(23, 54, 93, 0.24);
+}
+
+.advantage-num--light {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.advantage-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background-color: #eef3f9;
+  border: 1px solid rgba(40, 90, 145, 0.16);
+  color: var(--color-royal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advantage-icon--light {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--color-white);
+}
+
+.advantage-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.advantage-title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: var(--color-navy);
+  line-height: 1.25;
+  margin-bottom: var(--space-2);
+}
+
+.advantage-card--navy .advantage-title {
+  color: var(--color-white);
+  font-size: clamp(1.42rem, 1.85vw, 1.65rem);
+}
+
+.advantage-card--light .advantage-title {
+  font-size: clamp(1.42rem, 1.85vw, 1.65rem);
+}
+
+.advantage-desc {
+  font-family: var(--font-sans);
   font-size: 1rem; /* 16px Poppins */
   color: var(--color-text-muted);
+  line-height: 1.65;
+  margin: 0;
 }
 
-/* FAQ Accordion Panel */
+.advantage-card--navy .advantage-desc {
+  color: #e4edf7;
+}
+
+.advantage-meta {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: #eef3f9;
+  color: var(--color-navy);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.advantage-meta--light {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--color-white);
+}
+
+/* Visual Neighborhood Rail + Executive FAQ Console */
+.faq-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.faq-visual-rail {
+  background-color: #f7f9fc;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-photo-wrap {
+  background-color: var(--color-silver-light);
+  overflow: hidden;
+}
+
+.faq-photo-wrap img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.faq-help-card {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.faq-help-eyebrow,
+.faq-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-royal);
+}
+
+.faq-help-title {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  color: var(--color-navy);
+  line-height: 1.25;
+}
+
+.faq-help-desc {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px Poppins */
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.faq-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
 .faq-panel {
   background-color: var(--color-surface-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-panel-header {
+  margin-bottom: var(--space-5);
 }
 
 .faq-panel-title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: clamp(1.55rem, 2.2vw, 1.85rem);
   color: var(--color-navy);
-  margin-bottom: var(--space-2);
+  margin: 6px 0;
 }
 
 .faq-panel-sub {
+  font-family: var(--font-sans);
   font-size: 1rem; /* 16px Poppins */
   color: var(--color-text-muted);
-  margin-bottom: var(--space-5);
 }
 
 .faq-list {
@@ -1687,14 +1907,21 @@ ul {
 .faq-item {
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.faq-item:has(.faq-trigger[aria-expanded="true"]) {
+  border-color: var(--color-royal);
+  border-left: 4px solid var(--color-navy);
+  box-shadow: var(--shadow-sm);
 }
 
 .faq-trigger {
   width: 100%;
-  min-height: 52px;
-  padding: var(--space-4);
+  min-height: 60px;
+  padding: var(--space-4) var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1702,16 +1929,38 @@ ul {
   background: transparent;
   border: 0;
   text-align: left;
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-navy);
+  transition: background-color var(--transition-fast);
+}
+
+.faq-trigger:hover {
+  background-color: #f7f9fc;
+}
+
+.faq-toggle-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #eef3f9;
+  color: var(--color-royal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.faq-trigger[aria-expanded="true"] .faq-toggle-badge {
+  background-color: var(--color-navy);
+  color: var(--color-white);
 }
 
 .faq-trigger svg {
-  width: 18px;
-  height: 18px;
-  color: var(--color-royal);
-  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
   transition: transform var(--transition-fast);
 }
 
@@ -1724,11 +1973,12 @@ ul {
 }
 
 .faq-answer {
-  padding: 0 var(--space-4) var(--space-4);
+  padding: var(--space-3) var(--space-5) var(--space-5);
+  font-family: var(--font-sans);
   font-size: 1rem; /* 16px Poppins */
   color: var(--color-text-muted);
   border-top: 1px solid var(--color-silver-light);
-  padding-top: var(--space-3);
+  line-height: 1.65;
 }
 
 /* ==========================================================================
@@ -2514,7 +2764,9 @@ textarea.form-control {
   .services-header-row,
   .residence-console,
   .services-suite,
-  .why-faq-grid,
+  .why-masthead,
+  .advantages-bento,
+  .faq-studio,
   .community-intro,
   .community-bento,
   .rhythm-strip,
@@ -2527,7 +2779,9 @@ textarea.form-control {
   }
 
   .service-card--anchor,
-  .service-card--utilities {
+  .service-card--utilities,
+  .advantage-card--half,
+  .advantage-card--third {
     grid-column: auto;
   }
 
@@ -2638,9 +2892,23 @@ textarea.form-control {
   .ribbon-pillars,
   .about-keystones,
   .about-pillars-grid,
+  .why-summary-strip,
   .form-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .why-summary-item {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-silver-light);
+  }
+
+  .why-summary-item:last-child {
+    border-bottom: 0;
+  }
+
+  .faq-help-actions .btn {
+    width: 100%;
   }
 
   .space-tab {
