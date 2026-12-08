@@ -399,4 +399,34 @@
 
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* --------------------------------------------------------------------------
+     8. Interactive 3D Hero Architectural Stage Parallax
+     -------------------------------------------------------------------------- */
+  const heroStage = document.getElementById('hero-3d-stage');
+  const heroGallery = document.getElementById('hero-3d-gallery');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (heroStage && heroGallery && finePointer && !prefersReducedMotion) {
+    heroStage.addEventListener('pointerenter', () => {
+      heroGallery.classList.add('is-tilting');
+    });
+
+    heroStage.addEventListener('pointermove', (event) => {
+      const rect = heroStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = (event.clientX - rect.left) / rect.width - 0.5;
+      const ny = (event.clientY - rect.top) / rect.height - 0.5;
+      const tiltY = (-6 + nx * 10).toFixed(2);
+      const tiltX = (3 - ny * 8).toFixed(2);
+      heroGallery.style.setProperty('--tilt-y', `${tiltY}deg`);
+      heroGallery.style.setProperty('--tilt-x', `${tiltX}deg`);
+    });
+
+    heroStage.addEventListener('pointerleave', () => {
+      heroGallery.classList.remove('is-tilting');
+      heroGallery.style.removeProperty('--tilt-y');
+      heroGallery.style.removeProperty('--tilt-x');
+    });
+  }
 })();
